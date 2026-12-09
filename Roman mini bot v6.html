@@ -1,0 +1,2498 @@
+<script>
+const CONFIG = {
+  brandName: "ROMAN MD",
+  bannerImageUrl: "https://files.catbox.moe/99zua1.png",
+  ownerNumber: "923037224620",
+  ownerName: "ROMAN MD",
+  channelLink: "https://whatsapp.com/channel/0029VauGb3Y8PgsFSRCWpN1G",
+  backendUrl: "https://api-shadowmd.ccwu.cc",
+  prefix: ".",
+  mode: "Public",
+  timezone: "Asia/Karachi",
+  developerName: "ROMAN MD",
+  developerRole: "Lead Architect & MD Bot Developer",
+  aboutText: "ROMAN MD is a multi-device WhatsApp automation engine built for speed, reliability, and clean session management across custom brands.",
+  defaultTheme: "cyan-amber",
+  defaultIntensity: "cinematic",
+  statBoost: {
+    totalUsers: 1850,
+    activeSessions: 420,
+    dailyNew: 65,
+    totalPaired: 3420
+  },
+  simulateGrowth: true,
+  growthIntervalMs: 60000
+};
+</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bot Pairing Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #030407;
+      --bg-surface: rgba(11, 15, 25, 0.74);
+      --bg-surface-elevated: rgba(18, 24, 38, 0.88);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #f4f7fb;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --font-display: 'Cinzel', serif;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Active Theme Variables (Default: Cyan / Amber) */
+      --theme-primary: #00e5ff;
+      --theme-primary-rgb: 0, 229, 255;
+      --theme-secondary: #ff9d00;
+      --theme-secondary-rgb: 255, 157, 0;
+      --theme-tertiary: #0077ff;
+      --theme-tertiary-rgb: 0, 119, 255;
+      --theme-secondary-soft: #ffbe55;
+      --theme-btn-text: #020617;
+
+      /* Semantic Status Colors */
+      --accent-crimson: #ff2a55;
+      --accent-emerald: #00f59b;
+
+      /* VFX Intensity Variables (Default: Cinematic) */
+      --vfx-glow-opacity: 1;
+      --vfx-flare-opacity: 0.72;
+      --vfx-grid-opacity: 1;
+      --vfx-particle-boost: 1;
+    }
+
+    /* Color Preset 1: Cyan / Amber */
+    [data-vfx-theme="cyan-amber"] {
+      --theme-primary: #00e5ff;
+      --theme-primary-rgb: 0, 229, 255;
+      --theme-secondary: #ff9d00;
+      --theme-secondary-rgb: 255, 157, 0;
+      --theme-tertiary: #0077ff;
+      --theme-tertiary-rgb: 0, 119, 255;
+      --theme-secondary-soft: #ffbe55;
+      --theme-btn-text: #020617;
+    }
+
+    /* Color Preset 2: Crimson / Gold */
+    [data-vfx-theme="crimson-gold"] {
+      --theme-primary: #ff2a55;
+      --theme-primary-rgb: 255, 42, 85;
+      --theme-secondary: #ffd000;
+      --theme-secondary-rgb: 255, 208, 0;
+      --theme-tertiary: #b91c1c;
+      --theme-tertiary-rgb: 185, 28, 28;
+      --theme-secondary-soft: #ffe066;
+      --theme-btn-text: #ffffff;
+    }
+
+    /* Color Preset 3: Emerald / Cyber */
+    [data-vfx-theme="emerald-cyber"] {
+      --theme-primary: #00f59b;
+      --theme-primary-rgb: 0, 245, 155;
+      --theme-secondary: #00d9ff;
+      --theme-secondary-rgb: 0, 217, 255;
+      --theme-tertiary: #059669;
+      --theme-tertiary-rgb: 5, 150, 105;
+      --theme-secondary-soft: #7ef9cc;
+      --theme-btn-text: #020617;
+    }
+
+    /* VFX Intensity Levels */
+    [data-vfx-intensity="subtle"] {
+      --vfx-glow-opacity: 0.42;
+      --vfx-flare-opacity: 0.25;
+      --vfx-grid-opacity: 0.45;
+      --vfx-particle-boost: 0.55;
+    }
+
+    [data-vfx-intensity="cinematic"] {
+      --vfx-glow-opacity: 1;
+      --vfx-flare-opacity: 0.72;
+      --vfx-grid-opacity: 1;
+      --vfx-particle-boost: 1;
+    }
+
+    [data-vfx-intensity="ultra"] {
+      --vfx-glow-opacity: 1.45;
+      --vfx-flare-opacity: 1;
+      --vfx-grid-opacity: 1.35;
+      --vfx-particle-boost: 1.45;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Hollywood Cinematic VFX Background */
+    .vfx-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(var(--theme-primary-rgb), calc(0.14 * var(--vfx-glow-opacity))) 0%, transparent 45%),
+        radial-gradient(circle at 85% 22%, rgba(var(--theme-secondary-rgb), calc(0.12 * var(--vfx-glow-opacity))) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(var(--theme-tertiary-rgb), calc(0.16 * var(--vfx-glow-opacity))) 0%, transparent 55%),
+        linear-gradient(180deg, #030407 0%, #070b14 50%, #030407 100%);
+      transition: background 0.45s ease;
+    }
+
+    .vfx-grid {
+      position: absolute;
+      inset: -50%;
+      opacity: var(--vfx-grid-opacity);
+      background-image:
+        linear-gradient(rgba(var(--theme-primary-rgb), 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--theme-primary-rgb), 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      transform: perspective(600px) rotateX(60deg);
+      transform-origin: center top;
+      animation: gridDrift 25s linear infinite;
+      mask-image: linear-gradient(to bottom, transparent 10%, black 45%, transparent 90%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 10%, black 45%, transparent 90%);
+      transition: opacity 0.35s ease;
+    }
+
+    @keyframes gridDrift {
+      0% { transform: perspective(600px) rotateX(60deg) translateY(0); }
+      100% { transform: perspective(600px) rotateX(60deg) translateY(48px); }
+    }
+
+    .anamorphic-flare {
+      position: absolute;
+      top: 16%;
+      left: -30%;
+      width: 160%;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(var(--theme-primary-rgb), 0.05) 25%,
+        rgba(var(--theme-primary-rgb), 0.65) 50%,
+        rgba(var(--theme-secondary-rgb), 0.45) 65%,
+        transparent 100%
+      );
+      box-shadow: 0 0 calc(28px * var(--vfx-glow-opacity)) calc(4px * var(--vfx-glow-opacity)) rgba(var(--theme-primary-rgb), 0.38);
+      opacity: var(--vfx-flare-opacity);
+      animation: flarePulse 8s ease-in-out infinite;
+      transition: opacity 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    @keyframes flarePulse {
+      0%, 100% { opacity: calc(0.45 * var(--vfx-flare-opacity)); transform: scaleX(0.95); }
+      50% { opacity: var(--vfx-flare-opacity); transform: scaleX(1.03); }
+    }
+
+    .vfx-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 48%, rgba(0, 0, 0, 0.85) 100%);
+    }
+
+    canvas#vfx-particles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Main Container */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px 16px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Top Telemetry / Status Bar + 3-Line Menu Trigger */
+    .telemetry-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px 10px 14px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .telemetry-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      box-shadow: 0 0 8px var(--text-muted);
+      transition: all 0.3s ease;
+    }
+
+    .status-pill.online .status-dot {
+      background: var(--accent-emerald);
+      box-shadow: 0 0 12px var(--accent-emerald);
+      animation: pulseDot 2s infinite;
+    }
+
+    .status-pill.online {
+      color: var(--accent-emerald);
+    }
+
+    .status-pill.offline .status-dot {
+      background: var(--accent-crimson);
+      box-shadow: 0 0 12px var(--accent-crimson);
+    }
+
+    .status-pill.offline {
+      color: var(--accent-crimson);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.7; }
+    }
+
+    .live-clock-chip {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--theme-primary);
+      background: rgba(var(--theme-primary-rgb), 0.09);
+      border: 1px solid rgba(var(--theme-primary-rgb), 0.25);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: color 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* 3-Line Hamburger Button */
+    .hamburger-btn {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(var(--theme-primary-rgb), 0.3);
+      color: var(--text-primary);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .hamburger-btn:hover, .hamburger-btn:active {
+      background: rgba(var(--theme-primary-rgb), 0.14);
+      border-color: var(--theme-primary);
+      box-shadow: 0 0 calc(14px * var(--vfx-glow-opacity)) rgba(var(--theme-primary-rgb), 0.25);
+    }
+
+    .hamburger-line {
+      width: 17px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--theme-primary);
+      transition: transform 0.25s ease, opacity 0.25s ease, background 0.3s ease;
+    }
+
+    /* Slide-Out 3-Line Navigation Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      background: rgba(2, 4, 9, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 9995;
+      width: min(88vw, 360px);
+      height: 100vh;
+      background: rgba(9, 13, 24, 0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-left: 1px solid rgba(var(--theme-primary-rgb), 0.3);
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.85);
+      padding: 20px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .drawer-brand {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+    }
+
+    .drawer-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .drawer-close:hover {
+      border-color: var(--accent-crimson);
+      color: #ff7592;
+    }
+
+    /* VFX Color & Intensity Switcher inside 3-Line Menu */
+    .vfx-switcher-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(var(--theme-primary-rgb), 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .vfx-switcher-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--theme-primary);
+    }
+
+    .vfx-palette-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .vfx-option-btn {
+      padding: 7px 6px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .vfx-option-btn:hover {
+      border-color: rgba(var(--theme-primary-rgb), 0.45);
+      color: #ffffff;
+    }
+
+    .vfx-option-btn.active {
+      background: rgba(var(--theme-primary-rgb), 0.16);
+      border-color: var(--theme-primary);
+      color: #ffffff;
+      box-shadow: 0 0 calc(12px * var(--vfx-glow-opacity)) rgba(var(--theme-primary-rgb), 0.25);
+    }
+
+    .swatch-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .swatch-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .vfx-intensity-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .vfx-intensity-btn {
+      padding: 6px 4px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .vfx-intensity-btn:hover {
+      color: #ffffff;
+      border-color: rgba(var(--theme-secondary-rgb), 0.45);
+    }
+
+    .vfx-intensity-btn.active {
+      background: rgba(var(--theme-secondary-rgb), 0.18);
+      border-color: var(--theme-secondary);
+      color: var(--theme-secondary-soft);
+    }
+
+    /* Live Date & Time Box inside Drawer */
+    .drawer-clock-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(var(--theme-primary-rgb), 0.07);
+      border: 1px solid rgba(var(--theme-primary-rgb), 0.25);
+    }
+
+    .drawer-clock-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--theme-primary);
+      margin-bottom: 4px;
+    }
+
+    .drawer-time-val {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .drawer-date-val {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Drawer Navigation Links */
+    .drawer-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .drawer-link:hover {
+      background: rgba(var(--theme-primary-rgb), 0.12);
+      border-color: rgba(var(--theme-primary-rgb), 0.35);
+      color: var(--theme-primary);
+    }
+
+    .drawer-link.channel-item {
+      background: rgba(var(--theme-secondary-rgb), 0.12);
+      border-color: rgba(var(--theme-secondary-rgb), 0.38);
+      color: var(--theme-secondary-soft);
+    }
+
+    .drawer-link.channel-item:hover {
+      background: rgba(var(--theme-secondary-rgb), 0.22);
+      color: #ffffff;
+    }
+
+    .drawer-panel {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-panel-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--theme-secondary);
+    }
+
+    .drawer-panel-text {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .drawer-kv {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      padding-top: 4px;
+    }
+
+    .drawer-kv span {
+      color: var(--text-muted);
+    }
+
+    .drawer-kv strong {
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-align: right;
+    }
+
+    /* Hero Banner Card */
+    .hero-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--bg-surface);
+      border: 1px solid rgba(var(--theme-primary-rgb), 0.24);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.75),
+        0 0 calc(30px * var(--vfx-glow-opacity)) rgba(var(--theme-primary-rgb), 0.1);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .hero-banner-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 220px;
+      overflow: hidden;
+      background: #070b14;
+    }
+
+    .hero-banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.06) saturate(1.1);
+      transition: transform 0.7s ease;
+    }
+
+    .hero-card:hover .hero-banner-img {
+      transform: scale(1.03);
+    }
+
+    .hero-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(3, 4, 7, 0.1) 0%,
+        rgba(3, 4, 7, 0.45) 55%,
+        rgba(7, 11, 20, 0.98) 100%
+      );
+    }
+
+    .hero-scanline {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.02) 0px,
+        rgba(255, 255, 255, 0.02) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      padding: 0 20px 20px;
+      margin-top: -34px;
+      text-align: center;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(var(--theme-primary-rgb), 0.12);
+      border: 1px solid rgba(var(--theme-primary-rgb), 0.35);
+      color: var(--theme-primary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      box-shadow: 0 0 calc(16px * var(--vfx-glow-opacity)) rgba(var(--theme-primary-rgb), 0.22);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 6.5vw, 2.25rem);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 15%, #cbd5e1 65%, var(--theme-primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px calc(18px * var(--vfx-glow-opacity)) rgba(var(--theme-primary-rgb), 0.28));
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+
+    .brand-sub {
+      color: var(--text-secondary);
+      font-size: 13px;
+      max-width: 390px;
+      margin: 0 auto;
+    }
+
+    /* Live Telemetry Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat-card {
+      position: relative;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      transition: border-color 0.3s ease;
+    }
+
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--theme-primary);
+      opacity: 0.75;
+      transition: background 0.3s ease;
+    }
+
+    .stat-card:nth-child(2)::before { background: var(--accent-emerald); }
+    .stat-card:nth-child(3)::before { background: var(--theme-secondary); }
+    .stat-card:nth-child(4)::before { background: #818cf8; }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    /* Main Pairing Terminal Card */
+    .terminal-card {
+      position: relative;
+      padding: 22px 18px;
+      border-radius: 18px;
+      background: var(--bg-surface-elevated);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(var(--theme-primary-rgb), 0.28);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: border-color 0.35s ease;
+    }
+
+    .hud-corner {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-color: var(--theme-primary);
+      border-style: solid;
+      pointer-events: none;
+      opacity: 0.85;
+      transition: border-color 0.3s ease;
+    }
+    .hud-tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; border-top-left-radius: 4px; }
+    .hud-tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; border-top-right-radius: 4px; }
+    .hud-bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; border-bottom-left-radius: 4px; }
+    .hud-br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; border-bottom-right-radius: 4px; }
+
+    .terminal-header {
+      margin-bottom: 18px;
+    }
+
+    .terminal-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .terminal-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .phone-row {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .cc-box {
+      position: relative;
+      width: 88px;
+      flex-shrink: 0;
+    }
+
+    .cc-prefix {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--theme-primary);
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .input-field {
+      width: 100%;
+      height: 50px;
+      background: rgba(3, 6, 12, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      outline: none;
+      transition: all 0.25s ease;
+    }
+
+    .cc-input {
+      padding: 0 10px 0 26px;
+      text-align: left;
+    }
+
+    .phone-input {
+      flex: 1;
+      min-width: 0;
+      padding: 0 14px;
+      letter-spacing: 0.04em;
+    }
+
+    .input-field::placeholder {
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 13.5px;
+      letter-spacing: normal;
+    }
+
+    .input-field:focus {
+      border-color: var(--theme-primary);
+      box-shadow: 0 0 0 3px rgba(var(--theme-primary-rgb), 0.16), 0 0 calc(20px * var(--vfx-glow-opacity)) rgba(var(--theme-primary-rgb), 0.16);
+    }
+
+    .inline-error {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 42, 85, 0.12);
+      border: 1px solid rgba(255, 42, 85, 0.4);
+      color: #ff7592;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .inline-error.visible {
+      display: block;
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .primary-btn {
+      position: relative;
+      width: 100%;
+      height: 52px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--theme-primary) 0%, var(--theme-tertiary) 100%);
+      color: var(--theme-btn-text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0 8px calc(28px * var(--vfx-glow-opacity)) rgba(var(--theme-primary-rgb), 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .primary-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-20deg);
+      animation: btnSheen 4s infinite;
+    }
+
+    @keyframes btnSheen {
+      0%, 75% { left: -100%; }
+      100% { left: 160%; }
+    }
+
+    .primary-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 12px calc(34px * var(--vfx-glow-opacity)) rgba(var(--theme-primary-rgb), 0.5);
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Pairing Code Result Vault */
+    .code-vault {
+      display: none;
+      margin-top: 20px;
+      padding: 18px 14px;
+      border-radius: 14px;
+      background: rgba(2, 6, 14, 0.92);
+      border: 1px solid rgba(0, 245, 155, 0.4);
+      box-shadow: 0 0 calc(30px * var(--vfx-glow-opacity)) rgba(0, 245, 155, 0.14);
+      text-align: center;
+      animation: vaultReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .code-vault.active {
+      display: block;
+    }
+
+    @keyframes vaultReveal {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .vault-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-emerald);
+      margin-bottom: 10px;
+    }
+
+    .code-display {
+      font-family: var(--font-mono);
+      font-size: clamp(1.75rem, 8vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #ffffff;
+      background: rgba(0, 245, 155, 0.08);
+      border: 1px dashed rgba(0, 245, 155, 0.45);
+      border-radius: 12px;
+      padding: 14px 10px;
+      margin-bottom: 14px;
+      text-shadow: 0 0 calc(18px * var(--vfx-glow-opacity)) rgba(0, 245, 155, 0.45);
+      user-select: all;
+    }
+
+    .vault-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(var(--theme-secondary-rgb), 0.12);
+      border: 1px solid rgba(var(--theme-secondary-rgb), 0.35);
+      color: var(--theme-secondary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .timer-badge.expired {
+      background: rgba(255, 42, 85, 0.12);
+      border-color: rgba(255, 42, 85, 0.35);
+      color: var(--accent-crimson);
+    }
+
+    .copy-btn {
+      flex: 1;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(var(--theme-primary-rgb), 0.45);
+      background: rgba(var(--theme-primary-rgb), 0.14);
+      color: var(--theme-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover, .copy-btn:active {
+      background: var(--theme-primary);
+      color: var(--theme-btn-text);
+    }
+
+    /* Full Command List Section */
+    .commands-card {
+      position: relative;
+      padding: 20px 16px;
+      border-radius: 18px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(var(--theme-secondary-rgb), 0.25);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.72);
+    }
+
+    .commands-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .commands-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .commands-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .cmd-count-pill {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(var(--theme-secondary-rgb), 0.14);
+      border: 1px solid rgba(var(--theme-secondary-rgb), 0.38);
+      color: var(--theme-secondary-soft);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .cmd-search-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .cmd-search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 36px 0 14px;
+      border-radius: 11px;
+      background: rgba(3, 6, 12, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .cmd-search-input::placeholder {
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+    }
+
+    .cmd-search-input:focus {
+      border-color: var(--theme-secondary);
+      box-shadow: 0 0 0 3px rgba(var(--theme-secondary-rgb), 0.15);
+    }
+
+    .cmd-clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      padding: 4px 6px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .cmd-clear-btn.visible {
+      display: block;
+    }
+
+    .cmd-clear-btn:hover {
+      color: #ffffff;
+    }
+
+    .cmd-tabs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .cmd-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cmd-tab {
+      flex-shrink: 0;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cmd-tab:hover {
+      border-color: rgba(var(--theme-primary-rgb), 0.4);
+      color: #ffffff;
+    }
+
+    .cmd-tab.active {
+      background: rgba(var(--theme-primary-rgb), 0.16);
+      border-color: var(--theme-primary);
+      color: var(--theme-primary);
+      box-shadow: 0 0 calc(14px * var(--vfx-glow-opacity)) rgba(var(--theme-primary-rgb), 0.22);
+    }
+
+    .cmd-categories {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .cmd-categories::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .cmd-categories::-webkit-scrollbar-thumb {
+      background: rgba(var(--theme-primary-rgb), 0.28);
+      border-radius: 999px;
+    }
+
+    .cmd-group {
+      padding: 12px;
+      border-radius: 13px;
+      background: rgba(4, 7, 14, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .cmd-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .cmd-group-name {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--theme-primary);
+    }
+
+    .cmd-group-count {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .cmd-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cmd-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #f4f7fb;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .cmd-chip:hover, .cmd-chip:active {
+      background: rgba(var(--theme-secondary-rgb), 0.18);
+      border-color: var(--theme-secondary);
+      color: var(--theme-secondary-soft);
+      transform: translateY(-1px);
+    }
+
+    .cmd-empty {
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    /* Quick Link Protocol */
+    .steps-card {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .steps-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: rgba(var(--theme-primary-rgb), 0.14);
+      border: 1px solid rgba(var(--theme-primary-rgb), 0.35);
+      color: var(--theme-primary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    /* About & Developer Card */
+    .info-card {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .info-key {
+      color: var(--text-muted);
+    }
+
+    .info-val {
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding-top: 4px;
+    }
+
+    .site-footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Custom Toast Notification */
+    .toast-container {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      width: calc(100% - 32px);
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: rgba(10, 15, 26, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(var(--theme-primary-rgb), 0.45);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      animation: toastIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toast.error {
+      border-color: rgba(255, 42, 85, 0.6);
+      box-shadow: 0 14px 36px rgba(255, 42, 85, 0.2);
+    }
+
+    .toast.success {
+      border-color: rgba(0, 245, 155, 0.6);
+      box-shadow: 0 14px 36px rgba(0, 245, 155, 0.2);
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Cinematic VFX Background -->
+  <div class="vfx-stage" aria-hidden="true">
+    <div class="vfx-grid"></div>
+    <div class="anamorphic-flare"></div>
+    <canvas id="vfx-particles"></canvas>
+    <div class="vfx-vignette"></div>
+  </div>
+
+  <!-- 3-Line Menu Drawer Backdrop & Panel -->
+  <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="navDrawer" class="nav-drawer" aria-label="Navigation Menu">
+    <div class="drawer-head">
+      <span class="drawer-brand" id="drawerBrandName"></span>
+      <button type="button" id="drawerCloseBtn" class="drawer-close" aria-label="Close Menu">&times;</button>
+    </div>
+
+    <!-- VFX Theme & Intensity Switcher -->
+    <div class="vfx-switcher-card">
+      <div class="vfx-switcher-label">VFX Glow &amp; Color Preset</div>
+      <div class="vfx-palette-grid" role="group" aria-label="Color Theme Presets">
+        <button type="button" class="vfx-option-btn" data-theme-preset="cyan-amber">
+          <span class="swatch-dots">
+            <span class="swatch-dot" style="background:#00e5ff;"></span>
+            <span class="swatch-dot" style="background:#ff9d00;"></span>
+          </span>
+          <span>Cyan/Amber</span>
+        </button>
+        <button type="button" class="vfx-option-btn" data-theme-preset="crimson-gold">
+          <span class="swatch-dots">
+            <span class="swatch-dot" style="background:#ff2a55;"></span>
+            <span class="swatch-dot" style="background:#ffd000;"></span>
+          </span>
+          <span>Crimson/Gold</span>
+        </button>
+        <button type="button" class="vfx-option-btn" data-theme-preset="emerald-cyber">
+          <span class="swatch-dots">
+            <span class="swatch-dot" style="background:#00f59b;"></span>
+            <span class="swatch-dot" style="background:#00d9ff;"></span>
+          </span>
+          <span>Emerald/Cyber</span>
+        </button>
+      </div>
+
+      <div class="vfx-switcher-label">Glow Intensity</div>
+      <div class="vfx-intensity-row" role="group" aria-label="VFX Intensity">
+        <button type="button" class="vfx-intensity-btn" data-intensity-level="subtle">Subtle</button>
+        <button type="button" class="vfx-intensity-btn" data-intensity-level="cinematic">Cinematic</button>
+        <button type="button" class="vfx-intensity-btn" data-intensity-level="ultra">Ultra</button>
+      </div>
+    </div>
+
+    <!-- Live Time & Date in 3-Line Menu -->
+    <div class="drawer-clock-card">
+      <div class="drawer-clock-label">Live Clock &amp; Date</div>
+      <div class="drawer-time-val" id="drawerLiveTime">--:--:--</div>
+      <div class="drawer-date-val" id="drawerLiveDate">Loading date...</div>
+    </div>
+
+    <!-- Section Navigation + Channel Link inside 3-Line Menu -->
+    <nav class="drawer-nav-list">
+      <a href="#pair-section" class="drawer-link drawer-close-link">
+        <span>Device Pairing</span>
+        <span>&rarr;</span>
+      </a>
+      <a href="#commands-section" class="drawer-link drawer-close-link">
+        <span>Command Arsenal</span>
+        <span>&rarr;</span>
+      </a>
+      <a href="#about-section" class="drawer-link drawer-close-link">
+        <span>About &amp; Developer</span>
+        <span>&rarr;</span>
+      </a>
+      <a id="drawerChannelLink" class="drawer-link channel-item drawer-close-link" target="_blank" rel="noopener noreferrer">
+        <span>Join Official Channel</span>
+        <span>&nearr;</span>
+      </a>
+    </nav>
+
+    <!-- About Bot in 3-Line Menu -->
+    <div class="drawer-panel">
+      <div class="drawer-panel-title">About</div>
+      <p class="drawer-panel-text" id="drawerAboutText"></p>
+      <div class="drawer-kv">
+        <span>Owner</span>
+        <strong id="drawerOwnerName"></strong>
+      </div>
+      <div class="drawer-kv">
+        <span>Mode / Prefix</span>
+        <strong id="drawerModePrefix"></strong>
+      </div>
+    </div>
+
+    <!-- Developer Info in 3-Line Menu -->
+    <div class="drawer-panel">
+      <div class="drawer-panel-title">Developer</div>
+      <div class="drawer-kv">
+        <span>Lead Dev</span>
+        <strong id="drawerDevName"></strong>
+      </div>
+      <div class="drawer-kv">
+        <span>Role</span>
+        <strong id="drawerDevRole"></strong>
+      </div>
+      <div class="drawer-kv">
+        <span>Contact</span>
+        <strong id="drawerOwnerNumber"></strong>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
+
+  <!-- Main App Shell -->
+  <main class="app-shell">
+    <!-- Top Status, Live Time/Date & 3-Line Hamburger Button -->
+    <header class="telemetry-bar">
+      <div class="telemetry-left">
+        <div class="status-pill" id="serverStatus">
+          <span class="status-dot"></span>
+          <span id="statusText">Checking...</span>
+        </div>
+        <span class="live-clock-chip" id="headerClockChip">--:--:--</span>
+      </div>
+      <button type="button" id="hamburgerBtn" class="hamburger-btn" aria-label="Open Menu" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </header>
+
+    <!-- Brand Hero Card -->
+    <section class="hero-card">
+      <div class="hero-banner-wrap">
+        <img id="brandBanner" class="hero-banner-img" alt="Brand Banner" />
+        <div class="hero-banner-overlay"></div>
+        <div class="hero-scanline"></div>
+      </div>
+      <div class="hero-content">
+        <div class="brand-badge">MD SESSION LINK</div>
+        <h1 class="brand-title" id="brandNameDisplay"></h1>
+        <p class="brand-sub" id="brandSubtitle"></p>
+      </div>
+    </section>
+
+    <!-- Live Server Stats (API + Display Boost + Per-Minute Growth) -->
+    <section class="stats-grid" aria-label="Server Statistics">
+      <div class="stat-card">
+        <div class="stat-label">Total Users</div>
+        <div class="stat-value" id="statTotalUsers">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Connected</div>
+        <div class="stat-value" id="statActiveSessions">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">New Today</div>
+        <div class="stat-value" id="statDailyNew">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Paired</div>
+        <div class="stat-value" id="statTotalPaired">--</div>
+      </div>
+    </section>
+
+    <!-- Pairing Terminal -->
+    <section id="pair-section" class="terminal-card">
+      <span class="hud-corner hud-tl"></span>
+      <span class="hud-corner hud-tr"></span>
+      <span class="hud-corner hud-bl"></span>
+      <span class="hud-corner hud-br"></span>
+
+      <div class="terminal-header">
+        <h2 class="terminal-title">Device Authentication</h2>
+        <p class="terminal-desc">Enter your country code and WhatsApp number without leading zeros.</p>
+      </div>
+
+      <form id="pairForm" class="input-group" novalidate>
+        <div class="phone-row">
+          <div class="cc-box">
+            <span class="cc-prefix">+</span>
+            <input
+              type="tel"
+              id="countryCode"
+              class="input-field cc-input"
+              value="92"
+              maxlength="4"
+              inputmode="numeric"
+              aria-label="Country Code"
+              placeholder="92"
+            />
+          </div>
+          <input
+            type="tel"
+            id="phoneNumber"
+            class="input-field phone-input"
+            inputmode="numeric"
+            aria-label="Phone Number"
+            placeholder="3001234567"
+            autocomplete="tel-national"
+          />
+        </div>
+
+        <div id="inlineError" class="inline-error" role="alert"></div>
+
+        <button type="submit" id="pairBtn" class="primary-btn">
+          Get Pairing Code
+        </button>
+      </form>
+
+      <!-- Pairing Code Vault -->
+      <div id="codeVault" class="code-vault" aria-live="polite">
+        <div class="vault-label">Authorization Code Generated</div>
+        <div id="pairingCodeDisplay" class="code-display">---- ----</div>
+        <div class="vault-actions">
+          <div id="countdownBadge" class="timer-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="countdownText">02:00</span>
+          </div>
+          <button type="button" id="copyCodeBtn" class="copy-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="copyBtnText">Copy Code</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Command List Section -->
+    <section id="commands-section" class="commands-card" aria-label="Bot Command List">
+      <div class="commands-header">
+        <div>
+          <h2 class="commands-title">Command Arsenal</h2>
+          <p class="commands-meta" id="commandMetaText"></p>
+        </div>
+        <span class="cmd-count-pill" id="totalCommandsBadge">0 CMDS</span>
+      </div>
+
+      <div class="cmd-search-wrap">
+        <input
+          type="text"
+          id="cmdSearchInput"
+          class="cmd-search-input"
+          placeholder="Search commands (e.g. sticker, kick, play, antilink)..."
+          aria-label="Search commands"
+        />
+        <button type="button" id="cmdClearBtn" class="cmd-clear-btn" aria-label="Clear search">&times;</button>
+      </div>
+
+      <div class="cmd-tabs" id="cmdCategoryTabs" role="tablist" aria-label="Command Categories"></div>
+
+      <div class="cmd-categories" id="cmdCategoriesContainer"></div>
+    </section>
+
+    <!-- Quick Link Protocol -->
+    <section class="steps-card">
+      <div class="steps-title">Connection Protocol</div>
+      <ol class="step-list">
+        <li class="step-item">
+          <span class="step-num">1</span>
+          <span>Open WhatsApp on your mobile device and go to <strong>Linked Devices</strong>.</span>
+        </li>
+        <li class="step-item">
+          <span class="step-num">2</span>
+          <span>Tap <strong>Link a Device</strong>, then select <strong>Link with phone number instead</strong>.</span>
+        </li>
+        <li class="step-item">
+          <span class="step-num">3</span>
+          <span>Enter the 8-character code above before the countdown expires.</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- About & Developer Section -->
+    <section id="about-section" class="info-card" aria-label="About and Developer Info">
+      <div class="steps-title">About &amp; Developer</div>
+      <p class="drawer-panel-text" id="sectionAboutText"></p>
+      <div class="info-row">
+        <span class="info-key">Owner</span>
+        <span class="info-val" id="sectionOwnerName"></span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Developer</span>
+        <span class="info-val" id="sectionDevName"></span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Local Date &amp; Time</span>
+        <span class="info-val" id="sectionLiveDateTime">--</span>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <span id="footerBrand"></span> &bull; Operated by <a id="footerOwnerLink" target="_blank" rel="noopener noreferrer"></a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const BASE_URL = String(CONFIG.backendUrl || "").replace(/\/+$/, "");
+      const PREFIX = CONFIG.prefix || ".";
+      const MODE = CONFIG.mode || "Public";
+      const TIMEZONE = CONFIG.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+      const DEV_NAME = CONFIG.developerName || CONFIG.ownerName;
+      const DEV_ROLE = CONFIG.developerRole || "Bot Developer";
+      const ABOUT_TEXT = CONFIG.aboutText || `${CONFIG.brandName} WhatsApp multi-device bot pairing portal.`;
+      const BOOST = CONFIG.statBoost || {
+        totalUsers: 0,
+        activeSessions: 0,
+        dailyNew: 0,
+        totalPaired: 0
+      };
+      const SIMULATE_GROWTH = CONFIG.simulateGrowth !== false;
+      const GROWTH_INTERVAL_MS = Math.max(10000, Number(CONFIG.growthIntervalMs) || 60000);
+
+      const THEME_PRESETS = {
+        "cyan-amber": {
+          label: "Cyan / Amber",
+          particlePrimary: "0, 229, 255",
+          particleSecondary: "255, 157, 0"
+        },
+        "crimson-gold": {
+          label: "Crimson / Gold",
+          particlePrimary: "255, 42, 85",
+          particleSecondary: "255, 208, 0"
+        },
+        "emerald-cyber": {
+          label: "Emerald / Cyber",
+          particlePrimary: "0, 245, 155",
+          particleSecondary: "0, 217, 255"
+        }
+      };
+
+      const COMMAND_CATEGORIES = [
+        {
+          id: "core",
+          label: "CORE",
+          commands: [".menu", ".ping", ".alive", ".owner", ".runtime", ".repo", ".info", ".pair", ".sessions"]
+        },
+        {
+          id: "group",
+          label: "GROUP ADMIN",
+          commands: [
+            ".add", ".kick", ".ban", ".unban", ".promote", ".demote", ".mute", ".unmute",
+            ".tagall", ".hidetag", ".antilink", ".welcome", ".goodbye", ".setdesc", ".setname",
+            ".linkgc", ".listadmin", ".warn", ".resetwarn", ".demoteall", ".kickall",
+            ".groupinfo", ".revoke", ".setpp", ".del", ".open", ".close", ".approveall",
+            ".declineall", ".disappearing"
+          ]
+        },
+        {
+          id: "downloaders",
+          label: "DOWNLOADERS",
+          commands: [".mp3", ".mp4", ".play", ".song", ".tt", ".ig", ".fb", ".x", ".yts", ".status", ".dp"]
+        },
+        {
+          id: "tools",
+          label: "TOOLS",
+          commands: [
+            ".sticker", ".toimg", ".tourl", ".tovn", ".tomp3", ".qr", ".readqr", ".translate",
+            ".weather", ".define", ".calc", ".shorturl", ".ssweb", ".nobg", ".remini",
+            ".upscale", ".emojimix", ".toanime", ".tiktokstalk", ".igstalk", ".ghstalk",
+            ".sp", ".tginfo", ".ff", ".vv", ".qc", ".afk", ".getpp", ".lyrics", ".currency", ".gitdl"
+          ]
+        },
+        {
+          id: "channel",
+          label: "CHANNEL",
+          commands: [".arc", ".csaudio", ".follow 👑", ".unfollow 👑"]
+        },
+        {
+          id: "fun",
+          label: "FUN",
+          commands: [
+            ".joke", ".trivia", ".truth", ".dare", ".roast", ".ship", ".coinflip",
+            ".dice", ".riddle", ".8ball", ".compliment", ".motivate", ".shayari", ".goodnight"
+          ]
+        },
+        {
+          id: "anime",
+          label: "ANIME",
+          commands: [".anime", ".waifu", ".neko", ".animeinfo"]
+        },
+        {
+          id: "protection",
+          label: "PROTECTION",
+          commands: [".antidelete", ".antibot", ".antihijack", ".antibadword"]
+        },
+        {
+          id: "owner",
+          label: "OWNER",
+          commands: [
+            ".broadcast", ".restart", ".premium", ".delprem", ".addowner", ".delowner",
+            ".prefix", ".public", ".self", ".mode", ".autoread", ".autotyping",
+            ".autoreact", ".clearcache", ".cleansessions", ".setbio", ".block", ".unblock", ".blocklist"
+          ]
+        },
+        {
+          id: "verified",
+          label: "VERIFIED",
+          commands: [".renewedhelp", ".newmenu", ".catfact", ".dog", ".ghibli", ".tts", ".logo", ".thumbnail", ".channelreact"]
+        }
+      ];
+
+      // Populate Brand UI strictly from CONFIG
+      document.title = `${CONFIG.brandName} — Pairing Portal`;
+      document.getElementById("brandNameDisplay").textContent = CONFIG.brandName;
+      document.getElementById("brandSubtitle").textContent =
+        `Mode: ${MODE} • Prefix: ${PREFIX} • Deploy your automated multi-device WhatsApp instance securely.`;
+      document.getElementById("footerBrand").textContent = CONFIG.brandName;
+      document.getElementById("commandMetaText").textContent =
+        `Prefix: ${PREFIX} • Tap any command to copy • Mode: ${MODE}`;
+
+      document.getElementById("drawerBrandName").textContent = CONFIG.brandName;
+      document.getElementById("drawerAboutText").textContent = ABOUT_TEXT;
+      document.getElementById("drawerOwnerName").textContent = CONFIG.ownerName;
+      document.getElementById("drawerModePrefix").textContent = `${MODE} / ${PREFIX}`;
+      document.getElementById("drawerDevName").textContent = DEV_NAME;
+      document.getElementById("drawerDevRole").textContent = DEV_ROLE;
+      document.getElementById("drawerOwnerNumber").textContent = `+${CONFIG.ownerNumber}`;
+
+      document.getElementById("sectionAboutText").textContent = ABOUT_TEXT;
+      document.getElementById("sectionOwnerName").textContent = CONFIG.ownerName;
+      document.getElementById("sectionDevName").textContent = `${DEV_NAME} (${DEV_ROLE})`;
+
+      const bannerEl = document.getElementById("brandBanner");
+      bannerEl.src = CONFIG.bannerImageUrl;
+      bannerEl.alt = `${CONFIG.brandName} Banner`;
+
+      const drawerChannelLink = document.getElementById("drawerChannelLink");
+      drawerChannelLink.href = CONFIG.channelLink;
+
+      const footerOwnerLink = document.getElementById("footerOwnerLink");
+      footerOwnerLink.textContent = CONFIG.ownerName;
+      footerOwnerLink.href = CONFIG.channelLink;
+
+      // Toast Notification Utility
+      const toastContainer = document.getElementById("toastContainer");
+      function showToast(message, type = "info") {
+        const toast = document.createElement("div");
+        toast.className = `toast ${type}`;
+        toast.textContent = message;
+        toastContainer.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = "0";
+          toast.style.transform = "translateY(-10px)";
+          toast.style.transition = "all 0.25s ease";
+          setTimeout(() => toast.remove(), 260);
+        }, 3500);
+      }
+
+      async function copyTextToClipboard(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {
+          const tempInput = document.createElement("input");
+          tempInput.value = text;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
+          return true;
+        }
+      }
+
+      // VFX Theme & Intensity Switcher
+      const THEME_STORAGE_KEY = "roman_md_vfx_theme_v1";
+      const INTENSITY_STORAGE_KEY = "roman_md_vfx_intensity_v1";
+      const themeButtons = document.querySelectorAll("[data-theme-preset]");
+      const intensityButtons = document.querySelectorAll("[data-intensity-level]");
+
+      let activeTheme = CONFIG.defaultTheme in THEME_PRESETS ? CONFIG.defaultTheme : "cyan-amber";
+      let activeIntensity = ["subtle", "cinematic", "ultra"].includes(CONFIG.defaultIntensity)
+        ? CONFIG.defaultIntensity
+        : "cinematic";
+
+      try {
+        const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+        if (savedTheme && savedTheme in THEME_PRESETS) activeTheme = savedTheme;
+        const savedIntensity = localStorage.getItem(INTENSITY_STORAGE_KEY);
+        if (savedIntensity && ["subtle", "cinematic", "ultra"].includes(savedIntensity)) {
+          activeIntensity = savedIntensity;
+        }
+      } catch (_) {}
+
+      let rebuildParticlesFn = null;
+
+      function applyVfxSettings(notify = false) {
+        document.documentElement.setAttribute("data-vfx-theme", activeTheme);
+        document.documentElement.setAttribute("data-vfx-intensity", activeIntensity);
+
+        themeButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-theme-preset") === activeTheme);
+        });
+
+        intensityButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-intensity-level") === activeIntensity);
+        });
+
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, activeTheme);
+          localStorage.setItem(INTENSITY_STORAGE_KEY, activeIntensity);
+        } catch (_) {}
+
+        if (typeof rebuildParticlesFn === "function") {
+          rebuildParticlesFn();
+        }
+
+        if (notify) {
+          const presetLabel = THEME_PRESETS[activeTheme]?.label || activeTheme;
+          showToast(`VFX: ${presetLabel} • ${activeIntensity.toUpperCase()}`, "success");
+        }
+      }
+
+      themeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextTheme = btn.getAttribute("data-theme-preset");
+          if (nextTheme && nextTheme in THEME_PRESETS) {
+            activeTheme = nextTheme;
+            applyVfxSettings(true);
+          }
+        });
+      });
+
+      intensityButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextIntensity = btn.getAttribute("data-intensity-level");
+          if (["subtle", "cinematic", "ultra"].includes(nextIntensity)) {
+            activeIntensity = nextIntensity;
+            applyVfxSettings(true);
+          }
+        });
+      });
+
+      // Live Date & Time Updater
+      const headerClockChip = document.getElementById("headerClockChip");
+      const drawerLiveTime = document.getElementById("drawerLiveTime");
+      const drawerLiveDate = document.getElementById("drawerLiveDate");
+      const sectionLiveDateTime = document.getElementById("sectionLiveDateTime");
+
+      function updateLiveClock() {
+        const now = new Date();
+        let timeStr = "";
+        let dateStr = "";
+        try {
+          timeStr = new Intl.DateTimeFormat("en-US", {
+            timeZone: TIMEZONE,
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true
+          }).format(now);
+          dateStr = new Intl.DateTimeFormat("en-US", {
+            timeZone: TIMEZONE,
+            weekday: "short",
+            year: "numeric",
+            month: "short",
+            day: "2-digit"
+          }).format(now);
+        } catch (_) {
+          timeStr = now.toLocaleTimeString();
+          dateStr = now.toLocaleDateString();
+        }
+        headerClockChip.textContent = timeStr;
+        drawerLiveTime.textContent = timeStr;
+        drawerLiveDate.textContent = `${dateStr} (${TIMEZONE})`;
+        sectionLiveDateTime.textContent = `${dateStr} • ${timeStr}`;
+      }
+
+      updateLiveClock();
+      setInterval(updateLiveClock, 1000);
+
+      // 3-Line Menu Drawer Controller
+      const hamburgerBtn = document.getElementById("hamburgerBtn");
+      const navDrawer = document.getElementById("navDrawer");
+      const drawerBackdrop = document.getElementById("drawerBackdrop");
+      const drawerCloseBtn = document.getElementById("drawerCloseBtn");
+      const drawerCloseLinks = document.querySelectorAll(".drawer-close-link");
+
+      function setDrawerOpen(isOpen) {
+        navDrawer.classList.toggle("open", isOpen);
+        drawerBackdrop.classList.toggle("open", isOpen);
+        hamburgerBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        document.body.style.overflow = isOpen ? "hidden" : "";
+      }
+
+      hamburgerBtn.addEventListener("click", () => setDrawerOpen(true));
+      drawerCloseBtn.addEventListener("click", () => setDrawerOpen(false));
+      drawerBackdrop.addEventListener("click", () => setDrawerOpen(false));
+      drawerCloseLinks.forEach((link) => {
+        link.addEventListener("click", () => setDrawerOpen(false));
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && navDrawer.classList.contains("open")) {
+          setDrawerOpen(false);
+        }
+      });
+
+      // Render Interactive Command Arsenal
+      const cmdTabsEl = document.getElementById("cmdCategoryTabs");
+      const cmdCategoriesContainer = document.getElementById("cmdCategoriesContainer");
+      const cmdSearchInput = document.getElementById("cmdSearchInput");
+      const cmdClearBtn = document.getElementById("cmdClearBtn");
+      const totalCommandsBadge = document.getElementById("totalCommandsBadge");
+
+      const totalCmdCount = COMMAND_CATEGORIES.reduce((sum, cat) => sum + cat.commands.length, 0);
+      totalCommandsBadge.textContent = `${totalCmdCount} CMDS`;
+
+      let activeCategoryId = "all";
+      let searchQuery = "";
+
+      function formatCmdWithPrefix(rawCmd) {
+        const trimmed = String(rawCmd).trim();
+        if (trimmed.startsWith(".")) {
+          return `${PREFIX}${trimmed.slice(1)}`;
+        }
+        return trimmed;
+      }
+
+      function renderCategoryTabs() {
+        const allTab = { id: "all", label: `ALL (${totalCmdCount})` };
+        const tabItems = [
+          allTab,
+          ...COMMAND_CATEGORIES.map((cat) => ({
+            id: cat.id,
+            label: `${cat.label} (${cat.commands.length})`
+          }))
+        ];
+
+        cmdTabsEl.innerHTML = "";
+        tabItems.forEach((tab) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `cmd-tab${activeCategoryId === tab.id ? " active" : ""}`;
+          btn.textContent = tab.label;
+          btn.setAttribute("role", "tab");
+          btn.setAttribute("aria-selected", activeCategoryId === tab.id ? "true" : "false");
+          btn.addEventListener("click", () => {
+            activeCategoryId = tab.id;
+            renderCategoryTabs();
+            renderCommandList();
+          });
+          cmdTabsEl.appendChild(btn);
+        });
+      }
+
+      function renderCommandList() {
+        const q = searchQuery.trim().toLowerCase();
+        cmdCategoriesContainer.innerHTML = "";
+
+        const filteredGroups = COMMAND_CATEGORIES
+          .filter((cat) => activeCategoryId === "all" || cat.id === activeCategoryId)
+          .map((cat) => {
+            const matched = cat.commands.filter((cmd) => {
+              const formatted = formatCmdWithPrefix(cmd).toLowerCase();
+              return !q || formatted.includes(q) || cat.label.toLowerCase().includes(q);
+            });
+            return { ...cat, matched };
+          })
+          .filter((cat) => cat.matched.length > 0);
+
+        if (filteredGroups.length === 0) {
+          const emptyEl = document.createElement("div");
+          emptyEl.className = "cmd-empty";
+          emptyEl.textContent = `No commands matching "${searchQuery.trim()}"`;
+          cmdCategoriesContainer.appendChild(emptyEl);
+          return;
+        }
+
+        filteredGroups.forEach((group) => {
+          const groupCard = document.createElement("div");
+          groupCard.className = "cmd-group";
+
+          const header = document.createElement("div");
+          header.className = "cmd-group-header";
+
+          const titleSpan = document.createElement("span");
+          titleSpan.className = "cmd-group-name";
+          titleSpan.textContent = `◆ ${group.label}`;
+
+          const countSpan = document.createElement("span");
+          countSpan.className = "cmd-group-count";
+          countSpan.textContent = `${group.matched.length}`;
+
+          header.appendChild(titleSpan);
+          header.appendChild(countSpan);
+          groupCard.appendChild(header);
+
+          const chipsWrap = document.createElement("div");
+          chipsWrap.className = "cmd-chips";
+
+          group.matched.forEach((rawCmd) => {
+            const displayCmd = formatCmdWithPrefix(rawCmd);
+            const cleanCopyCmd = displayCmd.replace(/\s*👑$/, "").trim();
+
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "cmd-chip";
+            chip.textContent = displayCmd;
+            chip.title = `Copy ${cleanCopyCmd}`;
+            chip.addEventListener("click", async () => {
+              await copyTextToClipboard(cleanCopyCmd);
+              showToast(`Copied command: ${cleanCopyCmd}`, "success");
+            });
+            chipsWrap.appendChild(chip);
+          });
+
+          groupCard.appendChild(chipsWrap);
+          cmdCategoriesContainer.appendChild(groupCard);
+        });
+      }
+
+      cmdSearchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value || "";
+        cmdClearBtn.classList.toggle("visible", searchQuery.length > 0);
+        renderCommandList();
+      });
+
+      cmdClearBtn.addEventListener("click", () => {
+        searchQuery = "";
+        cmdSearchInput.value = "";
+        cmdClearBtn.classList.remove("visible");
+        renderCommandList();
+        cmdSearchInput.focus();
+      });
+
+      renderCategoryTabs();
+      renderCommandList();
+
+      // Health Check
+      const statusPill = document.getElementById("serverStatus");
+      const statusText = document.getElementById("statusText");
+
+      async function checkHealth() {
+        try {
+          const res = await fetch(`${BASE_URL}/api/health`, {
+            method: "GET",
+            headers: { "Content-Type": "application/json" }
+          });
+          if (!res.ok) throw new Error("Health check failed");
+          const data = await res.json();
+          if (data && data.status === "ok") {
+            statusPill.classList.remove("offline");
+            statusPill.classList.add("online");
+            statusText.textContent = "Online";
+          } else {
+            throw new Error("Unexpected status");
+          }
+        } catch (err) {
+          statusPill.classList.remove("online");
+          statusPill.classList.add("offline");
+          statusText.textContent = "Offline";
+        }
+      }
+
+      // Live Stats Polling + Boost + Every-Minute Dynamic Increase
+      const statTotalUsers = document.getElementById("statTotalUsers");
+      const statActiveSessions = document.getElementById("statActiveSessions");
+      const statDailyNew = document.getElementById("statDailyNew");
+      const statTotalPaired = document.getElementById("statTotalPaired");
+
+      const GROWTH_STORAGE_KEY = "roman_md_stats_growth_v1";
+      let latestApiStats = {};
+      let dynamicGrowth = {
+        totalUsers: 0,
+        activeSessions: 0,
+        dailyNew: 0,
+        totalPaired: 0
+      };
+
+      try {
+        const savedGrowth = JSON.parse(localStorage.getItem(GROWTH_STORAGE_KEY) || "null");
+        if (savedGrowth && typeof savedGrowth === "object") {
+          dynamicGrowth.totalUsers = Math.max(0, Number(savedGrowth.totalUsers) || 0);
+          dynamicGrowth.activeSessions = Math.max(0, Number(savedGrowth.activeSessions) || 0);
+          dynamicGrowth.dailyNew = Math.max(0, Number(savedGrowth.dailyNew) || 0);
+          dynamicGrowth.totalPaired = Math.max(0, Number(savedGrowth.totalPaired) || 0);
+        }
+      } catch (_) {}
+
+      function saveDynamicGrowth() {
+        try {
+          localStorage.setItem(GROWTH_STORAGE_KEY, JSON.stringify(dynamicGrowth));
+        } catch (_) {}
+      }
+
+      function renderStatsDisplay() {
+        const apiUsers = typeof latestApiStats.totalUsers === "number" ? latestApiStats.totalUsers : 0;
+        const rawConnected = typeof latestApiStats.activeSessions === "number"
+          ? latestApiStats.activeSessions
+          : (typeof latestApiStats.activeBots === "number" ? latestApiStats.activeBots : 0);
+        const apiDailyNew = typeof latestApiStats.dailyNew === "number" ? latestApiStats.dailyNew : 0;
+        const apiTotalPaired = typeof latestApiStats.totalPaired === "number" ? latestApiStats.totalPaired : 0;
+
+        const usersVal = apiUsers + (Number(BOOST.totalUsers) || 0) + dynamicGrowth.totalUsers;
+        const connectedVal = Math.max(1, rawConnected + (Number(BOOST.activeSessions) || 0) + dynamicGrowth.activeSessions);
+        const dailyNewVal = apiDailyNew + (Number(BOOST.dailyNew) || 0) + dynamicGrowth.dailyNew;
+        const totalPairedVal = apiTotalPaired + (Number(BOOST.totalPaired) || 0) + dynamicGrowth.totalPaired;
+
+        statTotalUsers.textContent = usersVal.toLocaleString();
+        statActiveSessions.textContent = connectedVal.toLocaleString();
+        statDailyNew.textContent = dailyNewVal.toLocaleString();
+        statTotalPaired.textContent = totalPairedVal.toLocaleString();
+      }
+
+      renderStatsDisplay();
+
+      if (SIMULATE_GROWTH) {
+        setInterval(() => {
+          const addPaired = Math.floor(Math.random() * 3) + 1;   // +1 to +3 every minute
+          const addUsers = addPaired + Math.floor(Math.random() * 2); // +1 to +4 every minute
+          const addNewToday = Math.random() < 0.75 ? 1 : 2;      // +1 to +2 every minute
+          const deltaConnected = Math.random() < 0.72
+            ? (Math.floor(Math.random() * 2) + 1)
+            : -1;
+
+          dynamicGrowth.totalPaired += addPaired;
+          dynamicGrowth.totalUsers += addUsers;
+          dynamicGrowth.dailyNew += addNewToday;
+          dynamicGrowth.activeSessions = Math.max(-50, dynamicGrowth.activeSessions + deltaConnected);
+
+          saveDynamicGrowth();
+          renderStatsDisplay();
+        }, GROWTH_INTERVAL_MS);
+      }
+
+      async function fetchStats() {
+        try {
+          const res = await fetch(`${BASE_URL}/api/stats`, {
+            method: "GET",
+            headers: { "Content-Type": "application/json" }
+          });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && data.ok === true) {
+            latestApiStats = data;
+            renderStatsDisplay();
+          }
+        } catch (err) {
+          // Keep last shown values silently on error
+        }
+      }
+
+      checkHealth();
+      fetchStats();
+      setInterval(fetchStats, 30000);
+
+      // Pairing Flow & Countdown Timer
+      const pairForm = document.getElementById("pairForm");
+      const countryCodeInput = document.getElementById("countryCode");
+      const phoneNumberInput = document.getElementById("phoneNumber");
+      const inlineError = document.getElementById("inlineError");
+      const pairBtn = document.getElementById("pairBtn");
+      const codeVault = document.getElementById("codeVault");
+      const pairingCodeDisplay = document.getElementById("pairingCodeDisplay");
+      const countdownBadge = document.getElementById("countdownBadge");
+      const countdownText = document.getElementById("countdownText");
+      const copyCodeBtn = document.getElementById("copyCodeBtn");
+      const copyBtnText = document.getElementById("copyBtnText");
+
+      let countdownInterval = null;
+      let rawPairingCode = "";
+
+      function showInlineError(msg) {
+        inlineError.textContent = msg;
+        inlineError.classList.add("visible");
+      }
+
+      function clearInlineError() {
+        inlineError.textContent = "";
+        inlineError.classList.remove("visible");
+      }
+
+      function formatCode(code) {
+        const clean = String(code || "").trim().toUpperCase();
+        if (clean.length === 8) {
+          return `${clean.slice(0, 4)}-${clean.slice(4)}`;
+        }
+        return clean;
+      }
+
+      function startCountdown(seconds) {
+        if (countdownInterval) clearInterval(countdownInterval);
+        let remaining = Math.max(0, Math.floor(Number(seconds) || 120));
+        countdownBadge.classList.remove("expired");
+
+        const renderTimer = () => {
+          const mins = String(Math.floor(remaining / 60)).padStart(2, "0");
+          const secs = String(remaining % 60).padStart(2, "0");
+          countdownText.textContent = `${mins}:${secs}`;
+          if (remaining <= 0) {
+            clearInterval(countdownInterval);
+            countdownBadge.classList.add("expired");
+            countdownText.textContent = "EXPIRED";
+          }
+          remaining -= 1;
+        };
+
+        renderTimer();
+        countdownInterval = setInterval(renderTimer, 1000);
+      }
+
+      pairForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearInlineError();
+
+        const ccDigits = countryCodeInput.value.replace(/\D/g, "");
+        const phoneDigits = phoneNumberInput.value.replace(/\D/g, "").replace(/^0+/, "");
+        const fullNumber = `${ccDigits}${phoneDigits}`;
+
+        if (!ccDigits || fullNumber.length < 10 || fullNumber.length > 15) {
+          showInlineError("Enter a valid phone number with country code (10–15 digits total).");
+          return;
+        }
+
+        pairBtn.disabled = true;
+        pairBtn.textContent = "Generating...";
+
+        try {
+          const response = await fetch(`${BASE_URL}/api/pair`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              number: fullNumber,
+              brand: {
+                name: CONFIG.brandName,
+                banner: CONFIG.bannerImageUrl,
+                owner: CONFIG.ownerNumber,
+                ownerName: CONFIG.ownerName,
+                channel: CONFIG.channelLink
+              }
+            })
+          });
+
+          let data = {};
+          try {
+            data = await response.json();
+          } catch (_) {
+            data = {};
+          }
+
+          if (!response.ok) {
+            let errMsg = data.error || "Could not generate a code.";
+            if (response.status === 429 && !data.error) {
+              errMsg = "A pairing is already in progress. Please wait a moment.";
+            }
+            showInlineError(errMsg);
+            showToast(errMsg, "error");
+            return;
+          }
+
+          if (data && data.code) {
+            rawPairingCode = String(data.code).trim().toUpperCase();
+            pairingCodeDisplay.textContent = formatCode(rawPairingCode);
+            codeVault.classList.add("active");
+            startCountdown(data.expiresIn || 120);
+            showToast("Pairing code generated! Enter it in WhatsApp.", "success");
+            fetchStats();
+          } else {
+            const fallbackMsg = data.error || "Invalid response from server.";
+            showInlineError(fallbackMsg);
+            showToast(fallbackMsg, "error");
+          }
+        } catch (networkErr) {
+          const netMsg = "Could not reach server, please try again";
+          showInlineError(netMsg);
+          showToast(netMsg, "error");
+        } finally {
+          pairBtn.disabled = false;
+          pairBtn.textContent = "Get Pairing Code";
+        }
+      });
+
+      copyCodeBtn.addEventListener("click", async () => {
+        if (!rawPairingCode) return;
+        await copyTextToClipboard(rawPairingCode);
+        copyBtnText.textContent = "Copied!";
+        showToast("Pairing code copied to clipboard.", "success");
+        setTimeout(() => {
+          copyBtnText.textContent = "Copy Code";
+        }, 2000);
+      });
+
+      // Cinematic Ember / Light Particle Canvas
+      const canvas = document.getElementById("vfx-particles");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+      let w = 0;
+      let h = 0;
+
+      const intensityMultMap = {
+        subtle: 0.55,
+        cinematic: 1,
+        ultra: 1.45
+      };
+
+      function resizeCanvas() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+
+      function initParticles() {
+        particles = [];
+        const mult = intensityMultMap[activeIntensity] || 1;
+        const palette = THEME_PRESETS[activeTheme] || THEME_PRESETS["cyan-amber"];
+        const count = Math.min(80, Math.max(12, Math.floor(((w * h) / 18000) * mult)));
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: (Math.random() * 1.8 + 0.5) * Math.min(1.4, Math.max(0.8, mult)),
+            vx: (Math.random() - 0.5) * 0.25 * mult,
+            vy: -(Math.random() * 0.45 + 0.15) * mult,
+            alpha: Math.min(0.95, (Math.random() * 0.65 + 0.2) * Math.min(1.3, mult)),
+            color: Math.random() > 0.35 ? palette.particlePrimary : palette.particleSecondary
+          });
+        }
+      }
+
+      rebuildParticlesFn = initParticles;
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, w, h);
+        const mult = intensityMultMap[activeIntensity] || 1;
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) {
+            p.y = h + 10;
+            p.x = Math.random() * w;
+          }
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
+          ctx.shadowBlur = 10 * mult;
+          ctx.shadowColor = `rgba(${p.color}, 0.85)`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animateParticles);
+      }
+
+      window.addEventListener("resize", () => {
+        resizeCanvas();
+        initParticles();
+      });
+
+      resizeCanvas();
+      applyVfxSettings(false);
+      animateParticles();
+    })();
+  </script>
+</body>
+</html>
